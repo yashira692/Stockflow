@@ -1,0 +1,23 @@
+# Blueprint de Render para el backend (Render > New > Blueprint > seleccionar el repo)
+services:
+  - type: web
+    name: stockflow-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # se ingresa a mano en el panel (cadena de MongoDB Atlas)
+      - key: JWT_SECRET
+        generateValue: true # Render genera un secreto aleatorio
+      - key: JWT_EXPIRES_IN
+        value: 8h
+      - key: CORS_ORIGIN
+        sync: false # URL del frontend en Vercel, ej: https://stockflow.vercel.app
+      - key: SEED_ON_START
+        value: "true"
